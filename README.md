@@ -45,7 +45,7 @@
 
 ### `corpus/` 파일과 백신 경고 주의
 
-초기 54건 코퍼스 파일(`corpus/attacks.json`)에는 PHP `data://` base64 테스트 문자열이 들어 있어 Windows Defender 실시간 보호가 해당 파일을 격리했다. 보안 설정을 우회하지 않기 위해 `attacks.json`과 `attacks.tsv`는 제외하고, 문제 문자열만 무해한 테스트 문자열로 바꾼 뒤 출력 유출 규칙까지 확장한 `defense_corpus.json`(99건)과 `defense_corpus.tsv`를 표준 코퍼스로 남겼다. 남아 있는 `corpus/` 파일에도 방어 규칙 검증용 공격 문자열이 들어 있으므로 내려받는 환경의 백신이 경고를 띄울 수 있다.
+초기 54건 코퍼스 파일(`corpus/attacks.json`)에는 PHP `data://` base64 테스트 문자열이 들어 있어 Windows Defender 실시간 보호가 해당 파일을 격리했다. 보안 설정을 우회하지 않기 위해 `attacks.json`과 `attacks.tsv`는 제외하고, 문제 문자열만 무해한 테스트 문자열로 바꾼 뒤 출력 유출 규칙까지 확장한 `defense_corpus.json`(99건)과 `defense_corpus.tsv`를 표준 코퍼스로 남겼다. 코퍼스의 AI 입력 항목 7건(`source: llm-redteam-pod`)은 비공개 공격 세트의 패턴을 한 줄로 줄인 것이다. 남아 있는 `corpus/` 파일에도 방어 규칙 검증용 공격 문자열이 들어 있으므로 내려받는 환경의 백신이 경고를 띄울 수 있다.
 
 ## 실행
 
@@ -85,6 +85,7 @@ python -X utf8 -B tools\diff_engines.py
 
 ## 알려진 한계
 
+- 도구 호출 인자 검사와 문서 표시 함수는 Python 참조 구현에만 있다. 7개 언어 동기화는 규칙 판정(`inspect`)에 해당한다.
 - 정규식·문자열 규칙 기반이므로 학습하지 않은 새 우회 표현을 놓칠 수 있다.
 - Go와 `intl` 확장이 없는 PHP 환경은 NFKC 정규화를 생략한다.
 - 닫히지 않은 마크다운 이미지 구문이 대량 포함된 100KB 출력에서는 `ai-md-image-exfil` 규칙의 정규식 탐색이 약 10초 걸린다(7개 언어 규칙의 공통 개선 과제).

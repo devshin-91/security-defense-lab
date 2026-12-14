@@ -27,7 +27,7 @@ public final class DefenseTest {
     }
 
     public static void main(String[] args) throws Exception {
-        Path corpus = Path.of(args.length > 0 ? args[0] : "../../corpus/attacks.tsv");
+        Path corpus = Path.of(args.length > 0 ? args[0] : "../../corpus/defense_corpus.tsv");
         List<String> lines = Files.readAllLines(corpus, StandardCharsets.UTF_8);
         int total = 0;
         int failed = 0;

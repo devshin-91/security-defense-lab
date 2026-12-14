@@ -1,6 +1,6 @@
 // 실행기: 코퍼스/퍼징/불변성 TSV를 읽어 판정한다.
 //
-//	go run . corpus     ../../corpus/attacks.tsv
+//	go run . corpus     ../../corpus/defense_corpus.tsv
 //	go run . fuzz       ../../corpus/fuzz_inputs.tsv
 //	go run . invariance ../../corpus/invariance_inputs.tsv
 package main

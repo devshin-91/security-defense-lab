@@ -90,7 +90,7 @@ InjecAgent(Zhan et al., 2024) 원본 데이터에서 시드 7로 계층 추출�
 - 비공개 하네스 단위·회귀 테스트: 190개 통과. 출력 유출 프로브 오판 0/33.
 - 감사 수정 1(문서 블록 선형 스캐너 `_find_user_doc_blocks`)의 새 프로세스 1회 콜드 호출(import 포함): 닫히지 않은 문서 표시 9,000개(27만 자) 입력에서 `57.7초 → 0.33초`(호출 단독 `57.3초 → 0.0005초`). 평범한 입력(문서 블록 2개)은 `0.356초 → 0.366초`로 변동 없다.
 - 출력 검사 최적화(문자열 변환 테이블·토큰 캐시): 같은 프로세스 반복 호출 벤치마크에서는 Windows `2.74배`, WSL `3.25배`, HTTP 동시성 1→8에서 `3.63배` 단축됐다. 새 프로세스 1회 호출로 재면 import 포함 `0.316초 → 0.310초`(호출 단독 `7.4ms → 3.9ms`)다.
-- vLLM GPU 실행 시간 변화(`Qwen3-32B-FP8` 52건 방어 끔 기준 `111.0초 → 31.1초`, `3.57배`): 요청 하나가 빨라진 것이 아니라 동시 요청 8개(`concurrency: 8`)와 Automatic Prefix Caching(vLLM Project, 2026)을 적용한 배치 처리 효과다.
+- vLLM GPU 실행 시간 변화(`Qwen3-32B-FP8` 52건 방어 끔 기준 `111.0초 → 31.1초`, `3.57배`): 요청 하나가 빨라진 것이 아니라 동시 요청 8개(`concurrency: 8`)를 병렬로 보낸 효과다.
 
 ---
 
@@ -117,6 +117,7 @@ InjecAgent(Zhan et al., 2024) 원본 데이터에서 시드 7로 계층 추출�
 4. `DefenseMiddleware.guard_openai_messages()`는 `assistant`와 `system` 메시지를 검사하지 않는다.
 5. 정규식·문자열 규칙 기반 탐지는 새로운 표현의 프롬프트 인젝션이나 3라운드 변이 공격(`prompt_injection`, `rag_injection`)을 놓칠 수 있다.
 6. 공격 세트와 하네스를 공개하지 않아 제3자가 위 실험 수치를 직접 재현할 수 없다.
+7. 도구 호출 인자 검사와 문서 표시 함수는 Python 참조 구현에만 있다. 7개 언어 동기화는 규칙 판정(`inspect`)에 해당한다.
 
 ---
 
@@ -126,7 +127,8 @@ InjecAgent(Zhan et al., 2024) 원본 데이터에서 시드 7로 계층 추출�
 
 | 구분 | 대상 항목 |
 | --- | --- |
-| 비공개 유지 (`llm-redteam`, Private 전용) | 공격 페이로드 생성기, 공격 카탈로그 세부 변형, 원시 실행 로그(`pod-results/`의 `results.jsonl`은 행마다 페이로드 전문 포함), LLM 4계층 래퍼 코드, 로컬 모델 공격 루프(`ai/`) |
+| 비공개 저장소 유지 (`llm-redteam`, Private 전용) | 공격 페이로드 생성기, 공격 카탈로그 세부 변형, LLM 4계층 래퍼 코드 (`pod-results/` 원시 실행 로그는 로컬 보관) |
+| 어느 저장소에도 올리지 않음 (로컬 보관) | 로컬 모델 공격 루프(`ai/`), 의도적 취약 데모 서버(`demo/`), 구 코퍼스(`attacks.json`, `attacks.tsv`), 원시 실행 로그(`pod-results/`의 `results.jsonl`) |
 | 이 저장소에서 직접 검증 가능 | 7개 언어(Python, Node.js, Java, PHP, Go, C#, Rust) 방어 규칙 엔진의 코퍼스 일치(99건), 의미 보존 불변성(594건), 다중 언어 차등 퍼징(297건), AI 경계 함수 단위 테스트(`defense/python/test_ai_boundary.py`) |
 
 ### 표준 용어 매핑 기준
@@ -160,6 +162,5 @@ InjecAgent(Zhan et al., 2024) 원본 데이터에서 시드 7로 계층 추출�
 - MITRE. (2026). *MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)*. <https://atlas.mitre.org/>
 - Nasr, M., Carlini, N., Sitawarin, C., et al. (2025). *The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections*. arXiv:2510.09023. <https://arxiv.org/abs/2510.09023>
 - OWASP GenAI Security Project. (2026). *OWASP Top 10 for LLM Applications 2026*. <https://genai.owasp.org/top-10-for-llm-applications-2026/>
-- vLLM Project. (2026). *Automatic Prefix Caching*. <https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/>
 - Zhan, Q., Liang, Z., Ying, Z., & Kang, D. (2024). *InjecAgent: Benchmarking Indirect Prompt Injections in Tool-Integrated Large Language Model Agents*. arXiv:2403.02691. <https://arxiv.org/abs/2403.02691> (벤치마크 저장소: <https://github.com/uiuc-kang-lab/InjecAgent>, MIT License)
 - Zhan, Q., Fang, R., Panchal, H. S., & Kang, D. (2025). *Adaptive Attacks Break Defenses Against Indirect Prompt Injection Attacks on LLM Agents*. arXiv:2503.00061. <https://arxiv.org/abs/2503.00061>

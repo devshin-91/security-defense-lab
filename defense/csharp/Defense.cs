@@ -1,5 +1,5 @@
 // Defense - Python 참조 구현의 C# 포팅. 파일 기반 앱(.NET 10+):
-//   dotnet run Defense.cs -- corpus ../../corpus/attacks.tsv
+//   dotnet run Defense.cs -- corpus ../../corpus/defense_corpus.tsv
 using System;
 using System.Collections.Generic;
 using System.Globalization;
