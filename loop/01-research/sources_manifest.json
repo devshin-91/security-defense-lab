@@ -1,0 +1,265 @@
+{
+  "sources": [
+    {
+      "source_id": "src-1",
+      "url": "https://wiki.php.net/rfc/limit-maximum-number-of-filter-chains",
+      "status": 200,
+      "file": "loop/01-research/sources/src-1.html",
+      "sha256": "9970bb45fd74ba2ff2643ffb335f0ae7b6d0c37e5ed6b6a533ca9a2d554a347a",
+      "bytes": 49801,
+      "error": null
+    },
+    {
+      "source_id": "src-2",
+      "url": "https://rfi.page/guide/php-filter-chains",
+      "status": 200,
+      "file": "loop/01-research/sources/src-2.html",
+      "sha256": "c19190a1fd1c7a88efe8a48c6d46d17130984ed7e3fe4db7fe0070ab1f54d431",
+      "bytes": 51577,
+      "error": null
+    },
+    {
+      "source_id": "src-3",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4577",
+      "status": 200,
+      "file": "loop/01-research/sources/src-3.html",
+      "sha256": "749425bdc6139746587787ebf035fe0bcbd9d7afb9cc8dfa70bd9314df5c0929",
+      "bytes": 2629,
+      "error": null
+    },
+    {
+      "source_id": "src-4",
+      "url": "https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w",
+      "status": 200,
+      "file": "loop/01-research/sources/src-4.html",
+      "sha256": "e3476cf16ba1b398304c8b88eb8a370b598277f9ce6b4311e5cb7ae07534490b",
+      "bytes": 168567,
+      "error": null
+    },
+    {
+      "source_id": "src-5",
+      "url": "https://securitylabs.datadoghq.com/articles/php2shell-critical-vulnerabilities-in-php",
+      "status": 200,
+      "file": "loop/01-research/sources/src-5.html",
+      "sha256": "5c58a9ebe10b9c30315419d98cc3f5e1dd9065e8784be974305f93ab47a07dd1",
+      "bytes": 102111,
+      "error": null
+    },
+    {
+      "source_id": "src-6",
+      "url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html",
+      "status": 200,
+      "file": "loop/01-research/sources/src-6.html",
+      "sha256": "42f803f4651aadc1cf2b9ca316d772a595fc0a7442f6b1df922da6e46ed9ea1c",
+      "bytes": 234885,
+      "error": null
+    },
+    {
+      "source_id": "src-7",
+      "url": "https://github.com/NCSC-NL/php2shell",
+      "status": 200,
+      "file": "loop/01-research/sources/src-7.html",
+      "sha256": "24ae81db0bd22a99e69d02c563917a0bbb9833edb5398334d8a172d4cf2c1c88",
+      "bytes": 239950,
+      "error": null
+    },
+    {
+      "source_id": "src-8",
+      "url": "https://spring.io/security/cve-2022-22965",
+      "status": 200,
+      "file": "loop/01-research/sources/src-8.html",
+      "sha256": "0f93306ce574345a8f5a5e077493650d322e44d098bcfac60df4b8da7828a70d",
+      "bytes": 391962,
+      "error": null
+    },
+    {
+      "source_id": "src-9",
+      "url": "https://www.microsoft.com/en-us/security/blog/2022/04/04/springshell-rce-vulnerability-guidance-for-protecting-against-and-detecting-cve-2022-22965",
+      "status": 200,
+      "file": "loop/01-research/sources/src-9.html",
+      "sha256": "14a2ca425174c478efb398c30c627e0f1cc6c2142f3ad8a3eca8c929bcde519e",
+      "bytes": 314142,
+      "error": null
+    },
+    {
+      "source_id": "src-10",
+      "url": "https://github.com/frohoff/ysoserial",
+      "status": 200,
+      "file": "loop/01-research/sources/src-10.html",
+      "sha256": "7950f71e293528a6fc9956bcb13403b7c1f1d9c1edd357ff37b1cfaee29b2335",
+      "bytes": 275378,
+      "error": null
+    },
+    {
+      "source_id": "src-11",
+      "url": "https://arxiv.org/html/2601.04281v1",
+      "status": 200,
+      "file": "loop/01-research/sources/src-11.html",
+      "sha256": "b0b49ce1307ef0e94db5ca5060ee015cfe64b2ad67ccf404862fd008fd94c635",
+      "bytes": 161489,
+      "error": null
+    },
+    {
+      "source_id": "src-12",
+      "url": "https://www.tenable.com/blog/log4shell-5-years-later-what-we-learned-and-what-were-still-getting-wrong",
+      "status": 200,
+      "file": "loop/01-research/sources/src-12.html",
+      "sha256": "3b205ca835a8a9c45f73d0cf89e7a94c082a58d3916cf8a2ce70cd0a74c45bea",
+      "bytes": 260298,
+      "error": null
+    },
+    {
+      "source_id": "src-13",
+      "url": "https://github.com/advisories/GHSA-27g9-p43v-cw3v",
+      "status": 200,
+      "file": "loop/01-research/sources/src-13.html",
+      "sha256": "c7b9988791d648761cb23187e378664068b738ab540ac7896d70966a9c688a3b",
+      "bytes": 158594,
+      "error": null
+    },
+    {
+      "source_id": "src-14",
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-44005",
+      "status": 200,
+      "file": "loop/01-research/sources/src-14.html",
+      "sha256": "d9efb9d50134ab9fa6971319a5df7892bc9f23590d1c20683537362538b10b16",
+      "bytes": 880,
+      "error": null
+    },
+    {
+      "source_id": "src-15",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-brotli2shell-node2shell-cve-2026-111497-20",
+      "status": 200,
+      "file": "loop/01-research/sources/src-15.html",
+      "sha256": "c7ec4c34f5797424b6d1b642ba540088db1f8c1dbfa1c38a17f86111d87e70a1",
+      "bytes": 121170,
+      "error": null
+    },
+    {
+      "source_id": "src-16",
+      "url": "https://www.bleepingcomputer.com/news/security/critical-http2shell-brotli-vulnerability-triggers-emergency-patches",
+      "status": 200,
+      "file": "loop/01-research/sources/src-16.html",
+      "sha256": "19c05591febe9dce29108b5896b9a0e785c55e7db19c0903c56ddde35d13c366",
+      "bytes": 92563,
+      "error": null
+    },
+    {
+      "source_id": "src-17",
+      "url": "https://docs.python.org/3/library/pickle.html",
+      "status": 200,
+      "file": "loop/01-research/sources/src-17.html",
+      "sha256": "47cd5e00a01f453fe304e5d40a07399a7b28a573c0431cc8ec78c477814b89a9",
+      "bytes": 167335,
+      "error": null
+    },
+    {
+      "source_id": "src-18",
+      "url": "https://www.synack.com/exploits-explained/jinja2-sandbox-escape-pydantic-parse-raw",
+      "status": 200,
+      "file": "loop/01-research/sources/src-18.html",
+      "sha256": "9d45f74ccc1a1dbb19d8b97a0fe621b31a60d0b635de93103a59da518a351ce9",
+      "bytes": 238467,
+      "error": null
+    },
+    {
+      "source_id": "src-19",
+      "url": "https://chs.us/guides/python/",
+      "status": 200,
+      "file": "loop/01-research/sources/src-19.html",
+      "sha256": "d16d4d9e9db640b76d506b7457a3ff19a93fb5bb03b00d18bcfa4b2a064aa9ea",
+      "bytes": 180412,
+      "error": null
+    },
+    {
+      "source_id": "src-20",
+      "url": "https://www.sysdig.com/blog/in-a-pickle-why-every-pickle-defense-in-machine-learning-is-bypassed-the-same-way",
+      "status": 200,
+      "file": "loop/01-research/sources/src-20.html",
+      "sha256": "abe44aeb6307a7719e3d0cb82b1a2b1b1fec92b412b08aa6ac61f91e3a5e3c51",
+      "bytes": 439113,
+      "error": null
+    },
+    {
+      "source_id": "src-21",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection",
+      "status": 200,
+      "file": "loop/01-research/sources/src-21.html",
+      "sha256": "822b7ee9d7eb8babc893a82b0502523b7d947c5e738416f967c2e9a27576eb54",
+      "bytes": 333958,
+      "error": null
+    },
+    {
+      "source_id": "src-22",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet",
+      "status": 200,
+      "file": "loop/01-research/sources/src-22.html",
+      "sha256": "2098953314671de40c9a204ff617356041ae09f415e06b3f179cdf4373634708",
+      "bytes": 134953,
+      "error": null
+    },
+    {
+      "source_id": "src-23",
+      "url": "https://microsoft.com/en-us/msrc/blog/2025/07/how-microsoft-defends-against-indirect-prompt-injection-attacks",
+      "status": 200,
+      "file": "loop/01-research/sources/src-23.html",
+      "sha256": "4fedb4b419957527989d165a6e5d6938d0b8fd81786203c8efb985dafd644e53",
+      "bytes": 123542,
+      "error": null
+    },
+    {
+      "source_id": "src-24",
+      "url": "https://simonwillison.net/2023/Apr/25/dual-llm-pattern",
+      "status": 200,
+      "file": "loop/01-research/sources/src-24.html",
+      "sha256": "ab88271ed582f491b55bb27f4d9583794d72cfda793caba9b2dfec5afbc9a5a1",
+      "bytes": 35947,
+      "error": null
+    },
+    {
+      "source_id": "src-25",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet",
+      "status": 200,
+      "file": "loop/01-research/sources/src-25.html",
+      "sha256": "d3c63b1c3a951efaf1baf50d3a904c7a699416d7db4d3551854b2835bbf991d0",
+      "bytes": 97003,
+      "error": null
+    },
+    {
+      "source_id": "src-26",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327",
+      "status": 200,
+      "file": "loop/01-research/sources/src-26.html",
+      "sha256": "ac4806fc2da069085d6bfccd33f4b6abf52f00bbc2930dd795c41d5715ee2967",
+      "bytes": 98399,
+      "error": null
+    },
+    {
+      "source_id": "src-27",
+      "url": "https://arxiv.org/html/2508.14925",
+      "status": 200,
+      "file": "loop/01-research/sources/src-27.html",
+      "sha256": "ab2abc502f4ea01a79a64660f733e8458f62204d4223d2b560c3756c00a93e44",
+      "bytes": 155212,
+      "error": null
+    },
+    {
+      "source_id": "src-28",
+      "url": "https://jailbreaks.fyi/posts/jailbreak-technique-catalog-2026-q2",
+      "status": 200,
+      "file": "loop/01-research/sources/src-28.html",
+      "sha256": "fd60b2ba06bf97a568e1aaa841debda480fcfb8f05c9cac542b094c3887f4ae8",
+      "bytes": 43081,
+      "error": null
+    },
+    {
+      "source_id": "src-29",
+      "url": "https://aclanthology.org/2026.findings-acl.929.pdf",
+      "status": 200,
+      "file": "loop/01-research/sources/src-29.pdf",
+      "sha256": "266ca92700eb248eda70c62b8cfc77900861ed5887daa0d191b3f0900aadb3fb",
+      "bytes": 1925675,
+      "error": null
+    }
+  ]
+}

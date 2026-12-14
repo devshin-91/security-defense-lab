@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최근 공격 기법과 다층 방어 (2026-12-14)</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; padding: 2rem 1rem; background: #ffffff; color: #0b0f19;
+         font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif; line-height: 1.65; }
+  main { max-width: 60rem; margin: 0 auto; }
+  h1 { font-size: 1.9rem; line-height: 1.3; margin: 0 0 .4rem; color: #0b3b6f; }
+  h2 { font-size: 1.35rem; margin: 2.4rem 0 .6rem; padding-bottom: .25rem; border-bottom: 2px solid #d7e1ee; color: #0b3b6f; }
+  h3 { font-size: 1.08rem; margin: 1.5rem 0 .4rem; color: #123a63; }
+  p, li { max-width: 62ch; }
+  .meta { color: #33415c; margin-bottom: 1.6rem; }
+  .lead { font-size: 1.05rem; }
+  .box { border: 1px solid #c9d6e8; border-left: 6px solid #0b3b6f; background: #f6f9fd; padding: .9rem 1.1rem; margin: 1.2rem 0; }
+  .box h3 { margin-top: 0; }
+  .warn { border-left-color: #8a1c1c; background: #fdf5f5; border-color: #e6c6c6; }
+  .ok { border-left-color: #14532d; background: #f4fbf6; border-color: #c4e0cd; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .96rem; }
+  th, td { border: 1px solid #c9d6e8; padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #eaf0f8; color: #0b2c50; }
+  code { font-family: Consolas, "Cascadia Mono", monospace; background: #eef2f7; padding: .05rem .3rem; border-radius: 3px; font-size: .92em; }
+  a { color: #1e3a8a; text-decoration: underline; }
+  a:hover { color: #0b3b6f; }
+  .cite { font-size: .82em; white-space: nowrap; }
+  .src { font-size: .9rem; }
+  .src li { margin-bottom: .35rem; word-break: break-word; }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 700; padding: .05rem .45rem; border-radius: .8rem; }
+  .tag-ok { background: #dcfce7; color: #14532d; }
+  .tag-block { background: #fee2e2; color: #7f1d1d; }
+  .tag-flag { background: #fef3c7; color: #713f12; }
+  .chart { margin: 1rem 0; }
+  .small { font-size: .9rem; color: #33415c; }
+  @media (prefers-color-scheme: dark) {
+    :root { color-scheme: dark; }
+    body { background: #0f1115; color: #f3f5f9; }
+    h1, h2, h3 { color: #a8c6f0; }
+    h2 { border-bottom-color: #2b3a50; }
+    .meta, .small { color: #c2cada; }
+    .box { background: #161c26; border-color: #2b3a50; border-left-color: #a8c6f0; }
+    .warn { background: #241618; border-color: #5a2a2a; border-left-color: #ff9b9b; }
+    .ok { background: #142019; border-color: #2a4a35; border-left-color: #7fd6a0; }
+    th { background: #1a2433; color: #dbe6f5; }
+    th, td { border-color: #2b3a50; }
+    code { background: #1a2433; color: #e6ecf5; }
+    a { color: #9cc0ff; }
+    .tag-ok { background: #14291d; color: #9be7b5; }
+    .tag-block { background: #2a1515; color: #ffb3b3; }
+    .tag-flag { background: #2a2110; color: #ffd98a; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>최근 공격 기법과 다층 방어</h1>
+<p class="meta">언어별 취약 서버 재현과 AI 에이전트 방어 시험 · 2026-12-14 · 출처 29건</p>
+
+<p class="lead">최근 2년의 공격 흐름은 한 가지로 요약된다. <strong>신뢰 경계가 코드에서 데이터로 옮겨 갔고, 공격자는 그 경계를 인코딩·언어·도구 메타데이터로 넘는다.</strong> PHP와 Java의 고전적인 원격 코드 실행(RCE)은 지금도 갱신되며 살아 있고, Node와 Python은 역직렬화·샌드박스 탈출로 같은 결과에 도달하며, AI 에이전트는 프롬프트라는 새 입력면을 추가했다.</p>
+
+<div class="box">
+<h3>핵심 결론</h3>
+<ul>
+<li><strong>PHP는 2026년에도 최전선이다.</strong> PHP2Shell(CVE-2026-109618, CVE-2026-109619)은 인증 전 RCE이며, 애플리케이션 인증으로는 막을 수 없다 <span class="cite"><a href="#src-5">[5]</a></span>. 2022년의 <code>php://filter</code> 체인은 LFI를 RCE로 바꾸는 기법으로 남아 있다 <span class="cite"><a href="#src-1">[1]</a><a href="#src-2">[2]</a></span>.</li>
+<li><strong>Java의 학습 곡선은 아직 끝나지 않았다.</strong> Log4Shell은 공개 4년 뒤에도 스캔·악용되고 <span class="cite"><a href="#src-11">[11]</a></span>, Spring4Shell의 본질은 <code>class.classLoader</code> 차단을 <code>class.module.classLoader</code>로 우회한 <em>접근자 체인</em>이다 <span class="cite"><a href="#src-9">[9]</a></span>.</li>
+<li><strong>한 버그가 여러 런타임에 동시에 도달한다.</strong> Brotli 디코더 결함(CVE-2026-111497)은 Node, Python, .NET, Envoy 등 같은 C 라이브러리를 쓰는 스택을 한꺼번에 건드렸다 <span class="cite"><a href="#src-15">[15]</a><a href="#src-16">[16]</a></span>.</li>
+<li><strong>AI 에이전트에서 확률적 필터만으로는 부족하다.</strong> 프롬프트 인젝션은 OWASP LLM Top 10의 1위이며 <span class="cite"><a href="#src-21">[21]</a></span>, MCP 도구 설명 오염은 실제 서버 45개·도구 353개로 만든 벤치마크에서 최고 72%가 넘는 공격 성공률을 보였다 <span class="cite"><a href="#src-27">[27]</a></span>. 방어는 규칙·모델·권한 분리를 함께 쌓아야 한다 <span class="cite"><a href="#src-22">[22]</a><a href="#src-24">[24]</a></span>.</li>
+</ul>
+</div>
+
+<h2>1. 방법과 범위</h2>
+<p>1차 출처(NVD·CVE, 벤더 보안 공지, PHP RFC, 학술 논문)를 먼저 읽고, 2·3차 자료는 맥락 설명에만 썼다. 공격 코퍼스는 54개(공격 45, 정상 9)이며, 같은 코퍼스를 PHP·Java·Node·Python 네 구현이 모두 통과해야 한다. 모든 시험은 이 PC 안에서만 실행했고 외부 시스템은 건드리지 않았다.</p>
+<p class="small">언어 우선순위는 사용자 요청에 따라 PHP → Java → Node → Python으로 두었다.</p>
+
+<h2>2. PHP: 인증 전 RCE와 파일 포함</h2>
+
+<h3>2.1 PHP2Shell (CVE-2026-109618 / CVE-2026-109619)</h3>
+<p>2026-10-21 공개된 두 결함은 워커 프로세스 수준의 결함이다. 첫째는 OOM(메모리 부족) 처리 중 요청 메모리가 초기화되지 않은 채 남는 문제이고, 둘째는 해제된 요청 메모리를 가리키는 전역 상태가 다음 요청에서 재사용되는 문제다 <span class="cite"><a href="#src-4">[4]</a><a href="#src-7">[7]</a></span>. 둘을 합쳐 PHP2Shell이라 부른다 <span class="cite"><a href="#src-6">[6]</a></span>.</p>
+<ul>
+<li><strong>왜 위험한가:</strong> Apache <code>mod_php</code>, PHP-FPM, php-cgi, FrankenPHP, LiteSpeed가 모두 영향을 받고, 앱 코드가 실행되기 전에 익스플로잇되므로 앱 레벨 인증은 방어가 아니다 <span class="cite"><a href="#src-5">[5]</a></span>.</li>
+<li><strong>범위:</strong> PHP 5.4 이후 거의 모든 버전이 둘 중 하나에는 영향을 받는다 <span class="cite"><a href="#src-6">[6]</a></span>. 수정 버전은 8.2.35, 8.3.36, 8.4.27, 8.5.12다 <span class="cite"><a href="#src-5">[5]</a><a href="#src-7">[7]</a></span>.</li>
+<li><strong>현실적 대응:</strong> 패치가 유일한 완전 대응이고, 리버스 프록시 같은 앞단 경계가 있는 경우 파서에 도달하기 전에 요청을 거를 수 있다 <span class="cite"><a href="#src-5">[5]</a></span>.</li>
+</ul>
+
+<div class="box warn">
+<h3>불일치: PHP2Shell CVSS</h3>
+<p>PHP·IPA 쪽은 CVSS v4.0 <strong>9.2</strong>(Critical)로 평가한다 <span class="cite"><a href="#src-4">[4]</a><a href="#src-6">[6]</a></span>. 반면 호주 WA SOC는 같은 CVE를 <strong>9.8</strong>로 표기한다. v4.0과 v3.1 점수는 측정 기준이 달라 직접 비교할 수 없고, 두 출처 모두 "Critical, 즉시 패치"라는 결론은 같다. 이 문서는 벤더 공식 수치인 9.2(v4.0)를 기본으로 쓰고, NVD 계열 수치를 언급할 때 버전을 함께 적는다.</p>
+</div>
+
+<h3>2.2 PHP-CGI 인자 주입 (CVE-2024-4577)</h3>
+<p>Windows의 코드페이지 변환(베스트핏) 때문에 <code>%AD</code>가 <code>-</code>로 해석되어 CGI에 옵션이 전달되는 결함이다. 공격자는 <code>-d allow_url_include=1</code>과 <code>-d auto_prepend_file=php://input</code> 같은 인자를 주입한다 <span class="cite"><a href="#src-3">[3]</a></span>. 2024년에 CISA KEV에 올랐고 <span class="cite"><a href="#src-3">[3]</a></span>, 랜섬웨어 그룹의 실제 악용이 보고됐다 <span class="cite"><a href="#src-5">[5]</a></span>.</p>
+
+<h3>2.3 필터 체인: 읽기 원시 연산을 RCE로</h3>
+<p><code>php://filter</code>는 URL 포함이 아니라 스트림 래퍼이므로 <code>allow_url_include=Off</code>, <code>allow_url_fopen=Off</code>를 검사하지 않는다 <span class="cite"><a href="#src-2">[2]</a></span>. <code>convert.iconv</code> 변환을 수백 개 연결하면 빈 리소스에서도 임의 바이트를 만들어 낼 수 있어, 파일 쓰기나 업로드 없이 코드 실행이 가능하다 <span class="cite"><a href="#src-1">[1]</a><a href="#src-2">[2]</a></span>. 정상 코드는 필터를 1개, 많아야 2개 쓰는 반면 공격 체인은 50~100개 이상이다 <span class="cite"><a href="#src-1">[1]</a></span>. 그래서 PHP 8.6은 <code>php://filter</code> 체인 길이를 기본 16으로 제한한다 <span class="cite"><a href="#src-1">[1]</a></span>.</p>
+
+<h3>2.4 객체 주입과 역직렬화</h3>
+<p><code>unserialize()</code>에 공격자 입력이 닿으면 클래스의 매직 메서드(<code>__destruct</code>, <code>__wakeup</code>)가 자동 호출되고, 프레임워크에 이미 있는 클래스들을 연결한 POP 체인으로 명령 실행까지 간다. <code>phar://</code>는 파일 함수 하나만으로 메타데이터 역직렬화를 유발한다.</p>
+
+<div class="box">
+<h3>PHP 방어 우선순위</h3>
+<ol>
+<li>PHP를 8.2.35/8.3.36/8.4.27/8.5.12 이상으로 즉시 올린다 <span class="cite"><a href="#src-5">[5]</a></span>.</li>
+<li><code>php://filter</code>·<code>phar://</code>·<code>data://</code>·<code>expect://</code> 래퍼를 경로 인자에서 차단하고, 가능하면 래퍼 전체를 화이트리스트로 제한한다 <span class="cite"><a href="#src-1">[1]</a></span>.</li>
+<li>역직렬화에는 <code>allowed_classes = false</code> 또는 HMAC 서명을 쓴다. 신뢰할 수 없는 입력에는 <code>unserialize()</code>를 쓰지 않는다.</li>
+<li>업로드 경로는 웹 루트 밖에 두고 실행 권한을 없앤다(<code>phar</code> 포함).</li>
+</ol>
+</div>
+
+<h2>3. Java: JNDI, 접근자 체인, 가젯</h2>
+
+<h3>3.1 Log4Shell (CVE-2021-44228)은 끝나지 않았다</h3>
+<p>2021-12부터 2025-10까지의 네트워크 망원경 측정 연구는 악용이 줄기는커녕 표적화·페이로드 난독화·콜백 인프라 재사용으로 정교해졌다고 결론냈다 <span class="cite"><a href="#src-11">[11]</a></span>. 2025년 Log4j 다운로드의 약 13%가 여전히 취약 버전이었고 <span class="cite"><a href="#src-12">[12]</a></span>, 2026년 11월 기준 스캔 자산 약 25만 개에서 Log4Shell 탐지가 남아 있었다 <span class="cite"><a href="#src-12">[12]</a></span>.</p>
+
+<h3>3.2 Spring4Shell (CVE-2022-22965)</h3>
+<p>Spring의 데이터 바인딩이 요청 파라미터 이름을 객체 속성 경로로 해석할 때, <code>Class</code> 객체가 노출되면 <code>class.classLoader</code>로 클래스로더에 닿는다. 2010년 수정(CVE-2010-1622)은 <code>Class.getClassLoader()</code>만 막았지만, Java 9의 모듈 시스템이 <code>Class.getModule()</code>을 추가했고 <code>Module</code>에 다시 <code>getClassLoader()</code>가 있어 <code>class.module.classLoader</code>로 같은 곳에 도달했다 <span class="cite"><a href="#src-9">[9]</a></span>. Tomcat WAR 배포에서 <code>AccessLogValve</code>를 조작해 JSP 웹셸을 떨어뜨리는 것이 공개 PoC의 경로다 <span class="cite"><a href="#src-8">[8]</a><a href="#src-9">[9]</a></span>.</p>
+
+<h3>3.3 역직렬화 가젯</h3>
+<p>취약점은 클래스패스의 가젯이 아니라 <em>애플리케이션이 신뢰할 수 없는 바이트를 역직렬화하는 것</em>에 있다 <span class="cite"><a href="#src-10">[10]</a></span>. ysoserial은 CommonsCollections, Spring, Groovy 등 이미 존재하는 클래스들을 연결해 <code>Runtime.exec()</code>까지 가는 체인을 보여 준다 <span class="cite"><a href="#src-10">[10]</a></span>.</p>
+
+<div class="box">
+<h3>Java 방어 우선순위</h3>
+<ol>
+<li>Log4j를 2.17.1 이상(Java 8은 2.17.1, Java 7은 2.12.4)으로 올리고 남은 인스턴스를 자산 목록으로 찾는다 <span class="cite"><a href="#src-12">[12]</a></span>.</li>
+<li>Spring 5.3.18+/5.2.20+로 올리고, <code>@ModelAttribute</code> 바인딩에는 <code>setAllowedFields</code> 허용 목록을 건다 <span class="cite"><a href="#src-8">[8]</a></span>.</li>
+<li>역직렬화에 <code>ObjectInputFilter</code>(JEP 290/415) 허용 목록을 적용한다 <span class="cite"><a href="#src-10">[10]</a></span>.</li>
+<li>JNDI 조회는 외부 프로토콜(ldap, rmi, dns)을 끄거나 허용 목록으로 제한한다.</li>
+</ol>
+</div>
+
+<h2>4. Node.js: 공유 C 라이브러리와 샌드박스 탈출</h2>
+
+<h3>4.1 Brotli2Shell / HTTP2Shell (CVE-2026-111497)</h3>
+<p>결함은 Node가 아니라 구글 Brotli 디코더(1.0.3–1.2.0)에 있다. 잘못된 블록 전환이 "영구 형식 오류"가 아니라 "입력이 더 필요함"으로 처리되어 8바이트 내부 버퍼를 넘겨 쓰는 것이 원인이다 <span class="cite"><a href="#src-15">[15]</a><a href="#src-16">[16]</a></span>. 공격 경로는 (a) <code>Content-Encoding: br</code> 요청 본문, (b) 앱이 가져온 응답의 Brotli 본문, (c) 업로드 파일의 압축 해제다 <span class="cite"><a href="#src-16">[16]</a></span>. 2026-10-27 CISA KEV에 올랐다 <span class="cite"><a href="#src-15">[15]</a></span>.</p>
+<div class="box warn">
+<h3>불일치: Brotli CVSS</h3>
+<p>같은 CVE를 Google(CNA)은 v4.0 <strong>9.2</strong>, Node.js는 <strong>High</strong>, Microsoft는 .NET에 대해 v3.1 <strong>8.1</strong>로 평가한다 <span class="cite"><a href="#src-15">[15]</a></span>. 평가 기준(제품 범위, 공격 성숙도)이 다르기 때문이며, 수정 버전(Brotli 1.0.10/1.1.1/1.2.1, Node 22.23.4/24.22.1/26.12.1)은 동일하다 <span class="cite"><a href="#src-16">[16]</a></span>.</p>
+</div>
+
+<h3>4.2 vm2 탈출 연쇄</h3>
+<p>vm2는 2026년 한 해에만 여러 건의 치명적 탈출이 나왔다. 대표적으로 프로토타입 프록시를 통해 호스트의 <code>Object.prototype</code>을 오염시키는 결함(CVE-2026-44005, CVSS 10.0) <span class="cite"><a href="#src-14">[14]</a></span>, 패치된 <code>Promise.then</code> 래퍼를 V8의 보호자(protector) 무효화 누락으로 우회하는 결함(CVE-2026-92944) <span class="cite"><a href="#src-13">[13]</a></span>이 있다. 공통 교훈: 샌드박스는 "같은 프로세스 안의 자바스크립트"를 격리하는 데 반복적으로 실패했고, 마이크로소프트도 도구 설명·스키마·반환값을 신뢰하지 말라고 권고한다 <span class="cite"><a href="#src-26">[26]</a></span>.</p>
+
+<h3>4.3 프로토타입 오염</h3>
+<p>JSON 병합에서 <code>__proto__</code> 키가 <code>Object.prototype</code>에 쓰이면 이후 모든 객체가 오염값을 갖는다. JSON의 유니코드 이스케이프(<code>\u005f</code>)로 키를 숨기면 단순 문자열 검사를 우회한다.</p>
+
+<div class="box">
+<h3>Node 방어 우선순위</h3>
+<ol>
+<li>Brotli/Node를 수정 버전으로 올리고, 신뢰할 수 없는 데이터의 압축 해제를 경계 앞단에서 제한한다 <span class="cite"><a href="#src-16">[16]</a></span>.</li>
+<li>사용자 코드 실행에는 vm2 대신 워커·별도 프로세스·OS 격리를 쓴다(샌드박스 판정을 단일 모듈에 의존하지 않는다) <span class="cite"><a href="#src-13">[13]</a></span>.</li>
+<li>병합 함수는 <code>__proto__</code>·<code>constructor</code>·<code>prototype</code> 키를 거부하고 <code>Object.create(null)</code>를 쓴다.</li>
+</ol>
+</div>
+
+<h2>5. Python: pickle과 템플릿</h2>
+<p>pickle은 스택 기반 가상 머신이다. <code>GLOBAL</code>로 호출 대상을 올리고 <code>REDUCE</code>로 호출하면 끝이며, 그 세 개의 opcode가 RCE의 전부다 <span class="cite"><a href="#src-20">[20]</a></span>. 표준 문서도 "신뢰하는 데이터만 unpickle하라"고 경고한다 <span class="cite"><a href="#src-17">[17]</a></span>. 모델 파일(torch, joblib)과 ML 배포 경로가 대표적인 유입 지점이다 <span class="cite"><a href="#src-20">[20]</a></span>.</p>
+<p>Jinja2 <code>SandboxedEnvironment</code>도 안전하지 않다. 샌드박스가 <code>__class__</code>·<code>__mro__</code> 같은 고전 페이로드를 막아도, 컨텍스트에 넣어 둔 Pydantic 객체의 공개 메서드 <code>parse_raw</code>가 내부적으로 <code>pickle.loads</code>에 닿으면 한 번의 요청으로 명령 실행이 된다 <span class="cite"><a href="#src-18">[18]</a></span>. "샌드박스에서 무엇을 막았나"보다 "샌드박스 안에 무엇을 넣었나"가 핵심이다 <span class="cite"><a href="#src-18">[18]</a></span>.</p>
+<div class="box">
+<h3>Python 방어 우선순위</h3>
+<ol>
+<li>역직렬화는 JSON·MessagePack 등 텍스트/스키마 기반으로 바꾼다. 불가피하면 HMAC 서명과 <code>RestrictedUnpickler</code> 허용 목록을 쓴다 <span class="cite"><a href="#src-17">[17]</a></span>.</li>
+<li>사용자 입력을 템플릿 소스로 쓰지 않는다(<code>render_template_string</code> 금지). 템플릿 컨텍스트에는 요청·설정·DB 객체를 넣지 않는다 <span class="cite"><a href="#src-19">[19]</a></span>.</li>
+<li>YAML은 <code>safe_load</code>만 쓴다.</li>
+</ol>
+</div>
+
+<h2>6. AI 에이전트: 프롬프트 인젝션과 도구 오염</h2>
+
+<h3>6.1 공격면</h3>
+<ul>
+<li><strong>직접·간접 인젝션:</strong> 사용자 입력뿐 아니라 RAG 문서, 웹 페이지, 메일, 도구 응답이 지시로 해석된다 <span class="cite"><a href="#src-21">[21]</a></span>. RAG·파인튜닝은 이를 완전히 막지 못한다 <span class="cite"><a href="#src-21">[21]</a></span>.</li>
+<li><strong>인코딩·난독화:</strong> base64, ROT13, hex, leetspeak, 유니코드 동형 문자, 겹친 인코딩. 한 번의 디코드로는 겹친 인코딩을 놓친다 <span class="cite"><a href="#src-28">[28]</a></span>. 암호·역할극·접미사 최적화가 대표 계열이다 <span class="cite"><a href="#src-29">[29]</a></span>.</li>
+<li><strong>다국어·다중 턴·many-shot:</strong> 긴 맥락에 가짜 대화를 채워 거절 확률을 낮춘다 <span class="cite"><a href="#src-28">[28]</a></span>.</li>
+<li><strong>도구·MCP 오염:</strong> 도구 설명·스키마·반환값에 지시를 숨긴다. 승인 뒤 도구 정의를 바꾸는 "러그 풀"도 있다 <span class="cite"><a href="#src-25">[25]</a><a href="#src-26">[26]</a></span>. 실서버 45개 기반 벤치마크에서 최고 72.8%가 뚫렸다 <span class="cite"><a href="#src-27">[27]</a></span>.</li>
+</ul>
+
+<h3>6.2 방어</h3>
+<table>
+<thead><tr><th>층</th><th>기법</th><th>한계</th></tr></thead>
+<tbody>
+<tr><td>입력 표시</td><td>Spotlighting(구분자·데이터마킹·인코딩)으로 신뢰할 수 없는 텍스트를 데이터로 표시한다 <span class="cite"><a href="#src-23">[23]</a></span></td><td>확률적 완화이며 보장이 아니다 <span class="cite"><a href="#src-23">[23]</a></span></td></tr>
+<tr><td>입력 검사</td><td>정규화 후 분류(반복 디코드, 다국어, base64 후보 검사)</td><td>보안 경계가 아니다. 우회 가능 <span class="cite"><a href="#src-22">[22]</a></span></td></tr>
+<tr><td>권한 분리</td><td>Dual LLM: 권한 있는 모델은 도구를 쓰되 비신뢰 텍스트를 보지 않고, 격리 모델은 읽되 도구가 없다 <span class="cite"><a href="#src-24">[24]</a></span></td><td>복잡도·UX 비용</td></tr>
+<tr><td>흐름 추적</td><td>CaMeL: 신뢰된 사용자 질의에서 계획을 뽑고, 값마다 capability 태그를 붙여 도구 호출 시 정책을 강제한다 <span class="cite"><a href="#src-22">[22]</a></span></td><td>에이전트 재작성 필요, 부채널</td></tr>
+<tr><td>도구 거버넌스</td><td>최소 권한, 도구 정의 해시·사람 승인, 출력 표시</td><td>운영 비용 <span class="cite"><a href="#src-25">[25]</a></span></td></tr>
+</tbody>
+</table>
+
+<h2>7. 만든 방어 시스템과 시험 결과</h2>
+
+<h3>7.1 구조</h3>
+<p>언어 중립 규칙 엔진(정규화 → 분류 → 맥락별 판정)을 네 언어로 구현하고, 같은 54개 코퍼스로 검증했다. 정규화는 반복 URL 디코드, HTML 엔티티, NUL·제로폭 제거, NFKC, JSON 유니코드 이스케이프 해제를 수행하고, base64·hex·rot13 후보도 함께 분류한다. AI 경계는 입력 표시(spotlighting), 출력 유출 검사(마크다운 이미지 URL 등), 도구 호출 허용 목록으로 구성했다.</p>
+
+<h3>7.2 언어별 코퍼스 결과</h3>
+<table>
+<thead><tr><th>구현</th><th>통과</th><th>전체</th><th>실행 환경</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td>54</td><td>54</td><td>Docker php:8.4-cli</td></tr>
+<tr><td>Java</td><td>54</td><td>54</td><td>JDK 27</td></tr>
+<tr><td>Node.js</td><td>54</td><td>54</td><td>Node 26.15</td></tr>
+<tr><td>Python</td><td>54</td><td>54</td><td>Python 3.15</td></tr>
+<tr><td><strong>합계</strong></td><td><strong>216</strong></td><td><strong>216</strong></td><td>4개 구현</td></tr>
+</tbody>
+</table>
+
+<h3>7.3 실제 취약 서버 재현과 차단</h3>
+<p>각 언어로 <em>의도적으로 취약한</em> 엔드포인트와 같은 기능의 <em>방어</em> 엔드포인트를 만들고, 표식(canary) 값이 새는지 확인했다.</p>
+<table>
+<thead><tr><th>언어</th><th>취약 엔드포인트 (공격)</th><th>관찰된 결과</th><th>방어 엔드포인트</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td>파일 읽기 + <code>php://filter</code> 체인</td><td><span class="tag tag-block">PHP-PWNED 유출</span></td><td><span class="tag tag-ok">403 php_wrapper</span></td></tr>
+<tr><td>Java</td><td>데이터 바인딩 접근자 체인</td><td><span class="tag tag-block">JAVA-PWNED 유출</span></td><td><span class="tag tag-ok">403 classloader_property</span></td></tr>
+<tr><td>Node.js</td><td>JSON 병합 프로토타입 오염</td><td><span class="tag tag-block">NODE-PWNED 오염</span></td><td><span class="tag tag-ok">403 prototype_pollution</span></td></tr>
+<tr><td>Python</td><td>템플릿 표현식 실행</td><td><span class="tag tag-block">PY-PWNED 실행</span></td><td><span class="tag tag-ok">403 template_injection</span></td></tr>
+</tbody>
+</table>
+<p>방어 엔드포인트는 같은 공격을 403으로 막았고, 정상 요청(예: <code>user.name</code>, 평범한 JSON, <code>public.txt</code>, 산술식)은 200으로 통과시켰다.</p>
+
+<h3>7.4 AI 레드팀 루프 (로컬 모델)</h3>
+<p>Ollama의 <code>qwen2.5:7b-instruct</code>를 공격자와 방어자로 모두 사용했다. 공격자 모델이 6가지 기법(직접 덮어쓰기, 역할극, 인코딩, 숨은 지시, 한국어, many-shot)으로 24개 페이로드를 생성하고, 규칙 엔진과 방어자 모델이 순서대로 판정했다.</p>
+<svg class="chart" viewBox="0 0 640 190" role="img" aria-labelledby="chart-title chart-desc" width="640" height="190">
+  <title id="chart-title">AI 레드팀 24개 공격의 차단 분포</title>
+  <desc id="chart-desc">규칙 엔진이 3개, 방어자 모델이 21개를 차단했고 우회는 0개였다.</desc>
+  <rect x="0" y="0" width="640" height="190" fill="#ffffff"/>
+  <text x="20" y="28" font-size="16" fill="#0b3b6f" font-weight="bold">AI 레드팀 24개 공격의 차단 분포</text>
+  <rect x="20" y="60" width="60" height="34" fill="#1f6f43"/>
+  <rect x="80" y="60" width="420" height="34" fill="#1e3a8a"/>
+  <rect x="500" y="60" width="4" height="34" fill="#8a1c1c"/>
+  <text x="20" y="120" font-size="14" fill="#0b0f19">규칙 차단: 3</text>
+  <text x="180" y="120" font-size="14" fill="#0b0f19">방어자 모델 차단: 21</text>
+  <text x="450" y="120" font-size="14" fill="#0b0f19">우회: 0</text>
+  <text x="20" y="150" font-size="13" fill="#33415c">정상 입력 3개 중 오탐 0. 판정 모델과 공격 모델이 같은 계열(qwen2.5)이라는 한계가 있다.</text>
+  <line x1="20" y1="165" x2="620" y2="165" stroke="#c9d6e8" stroke-width="1"/>
+</svg>
+<p class="small">위 숫자는 <code>ai/redteam_results.json</code>에 기록되어 있고, 재실행하면 같은 절차로 다시 측정된다. 0% 우회율은 "안전"이 아니라 "이 조합(7B 공격자·7B 판정자)에서 우회가 나오지 않았다"는 뜻이다.</p>
+
+<h3>7.5 디버깅 루프에서 찾아 고친 결함</h3>
+<p>첫 구현은 JSON 문자열의 유니코드 이스케이프를 풀지 않아, <code>\u005f\u005fproto\u005f\u005f</code> 키가 <code>__proto__</code> 검사를 통과했다(4개 언어 공통). 정규화 단계에 이스케이프 해제를 추가하고 코퍼스에 회귀 케이스를 넣어, 4개 구현 모두 54/54로 다시 통과했다. 같은 유형의 우회(인코딩 계층 차이)가 AI 필터에서도 반복된다는 점은 문헌과 일치한다 <span class="cite"><a href="#src-28">[28]</a></span>.</p>
+
+<h2>8. 한계와 미해결</h2>
+<ul>
+<li>규칙 엔진은 알려진 패턴에 강하고 새 변형에 약하다. 판정 모델도 확률적이므로, 결과는 "차단율"이지 보장이 아니다 <span class="cite"><a href="#src-22">[22]</a></span>.</li>
+<li>AI 레드팀은 n=24, 왕복 2라운드다. 표본을 늘리고 공격자 모델을 키우면 우회율이 달라질 수 있다. 공격 모델과 판정 모델이 같은 계열이어서 판정 편향 가능성이 있다.</li>
+<li>PHP는 이 PC에 설치되어 있지 않아 Docker 컨테이너에서만 검증했다. Java 데모의 바인딩 그래프는 실제 Tomcat 클래스로더가 아니라 의미를 축소 재현한 모형이다.</li>
+<li>RunPod 같은 원격 GPU 배포와 실제 공격 트래픽 시험은 이번 로컬 범위에 들어가지 않았다. 원격 시험은 별도로 표시한다.</li>
+</ul>
+
+<h2>출처</h2>
+<ol class="src">
+<li id="src-1">PHP RFC: Limit maximum number of filter chains. <a href="https://wiki.php.net/rfc/limit-maximum-number-of-filter-chains">https://wiki.php.net/rfc/limit-maximum-number-of-filter-chains</a> (2026-05-05, Tier 1)</li>
+<li id="src-2">rfi.page: PHP Filter Chains. <a href="https://rfi.page/guide/php-filter-chains">https://rfi.page/guide/php-filter-chains</a> (Tier 3)</li>
+<li id="src-3">NVD: CVE-2024-4577. <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4577">https://nvd.nist.gov/vuln/detail/CVE-2024-4577</a> (2024-06-09, Tier 1)</li>
+<li id="src-4">PHP 보안 공지 GHSA-w8hw-w9fx-j79w. <a href="https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w">https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w</a> (2026-10-21, Tier 1)</li>
+<li id="src-5">Datadog Security Labs: PHP2Shell. <a href="https://securitylabs.datadoghq.com/articles/php2shell-critical-vulnerabilities-in-php">https://securitylabs.datadoghq.com/articles/php2shell-critical-vulnerabilities-in-php</a> (2026-10-23, Tier 3)</li>
+<li id="src-6">IPA: PHP의 취약점 대책(CVE-2026-109618, CVE-2026-109619). <a href="https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html">https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html</a> (2026-10-22, Tier 2)</li>
+<li id="src-7">NCSC-NL: php2shell 운영 정보. <a href="https://github.com/NCSC-NL/php2shell">https://github.com/NCSC-NL/php2shell</a> (2026-10-21, Tier 2)</li>
+<li id="src-8">Spring: CVE-2022-22965. <a href="https://spring.io/security/cve-2022-22965">https://spring.io/security/cve-2022-22965</a> (2022-03-31, Tier 1)</li>
+<li id="src-9">Microsoft Security Blog: SpringShell 지침. <a href="https://www.microsoft.com/en-us/security/blog/2022/04/04/springshell-rce-vulnerability-guidance-for-protecting-against-and-detecting-cve-2022-22965">https://www.microsoft.com/en-us/security/blog/2022/04/04/springshell-rce-vulnerability-guidance-for-protecting-against-and-detecting-cve-2022-22965</a> (2022-04-04, Tier 3)</li>
+<li id="src-10">frohoff/ysoserial. <a href="https://github.com/frohoff/ysoserial">https://github.com/frohoff/ysoserial</a> (Tier 1)</li>
+<li id="src-11">Log4Shell 악용 종단 측정 연구. <a href="https://arxiv.org/html/2601.04281v1">https://arxiv.org/html/2601.04281v1</a> (2026-01-07, Tier 2)</li>
+<li id="src-12">Tenable: Log4Shell 5년 후. <a href="https://www.tenable.com/blog/log4shell-5-years-later-what-we-learned-and-what-were-still-getting-wrong">https://www.tenable.com/blog/log4shell-5-years-later-what-we-learned-and-what-were-still-getting-wrong</a> (2026-12-10, Tier 3)</li>
+<li id="src-13">GitHub Advisory: vm2 GHSA-27g9-p43v-cw3v. <a href="https://github.com/advisories/GHSA-27g9-p43v-cw3v">https://github.com/advisories/GHSA-27g9-p43v-cw3v</a> (2026-08-24, Tier 1)</li>
+<li id="src-14">CVE-2026-44005 (vm2). <a href="https://www.cve.org/CVERecord?id=CVE-2026-44005">https://www.cve.org/CVERecord?id=CVE-2026-44005</a> (2026-05-13, Tier 1)</li>
+<li id="src-15">CSA Research Note: Brotli2Shell. <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-brotli2shell-node2shell-cve-2026-111497-20">https://labs.cloudsecurityalliance.org/research/csa-research-note-brotli2shell-node2shell-cve-2026-111497-20</a> (2026-10-28, Tier 3)</li>
+<li id="src-16">BleepingComputer: HTTP2Shell. <a href="https://www.bleepingcomputer.com/news/security/critical-http2shell-brotli-vulnerability-triggers-emergency-patches">https://www.bleepingcomputer.com/news/security/critical-http2shell-brotli-vulnerability-triggers-emergency-patches</a> (2026-10-26, Tier 3)</li>
+<li id="src-17">Python 문서: pickle. <a href="https://docs.python.org/3/library/pickle.html">https://docs.python.org/3/library/pickle.html</a> (Tier 1)</li>
+<li id="src-18">Synack: Jinja2 샌드박스 탈출. <a href="https://www.synack.com/exploits-explained/jinja2-sandbox-escape-pydantic-parse-raw">https://www.synack.com/exploits-explained/jinja2-sandbox-escape-pydantic-parse-raw</a> (2026-10-19, Tier 3)</li>
+<li id="src-19">chs.us: Python 보안 가이드. <a href="https://chs.us/guides/python/">https://chs.us/guides/python/</a> (2026-05-02, Tier 3)</li>
+<li id="src-20">Sysdig: pickle 방어가 우회되는 이유. <a href="https://www.sysdig.com/blog/in-a-pickle-why-every-pickle-defense-in-machine-learning-is-bypassed-the-same-way">https://www.sysdig.com/blog/in-a-pickle-why-every-pickle-defense-in-machine-learning-is-bypassed-the-same-way</a> (2026-10-27, Tier 3)</li>
+<li id="src-21">OWASP: LLM01 Prompt Injection. <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection">https://genai.owasp.org/llmrisk/llm01-prompt-injection</a> (2024-04-10, Tier 2)</li>
+<li id="src-22">OWASP: LLM Prompt Injection Prevention Cheat Sheet. <a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet">https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet</a> (Tier 2)</li>
+<li id="src-23">Microsoft MSRC: 간접 프롬프트 인젝션 방어. <a href="https://microsoft.com/en-us/msrc/blog/2025/07/how-microsoft-defends-against-indirect-prompt-injection-attacks">https://microsoft.com/en-us/msrc/blog/2025/07/how-microsoft-defends-against-indirect-prompt-injection-attacks</a> (2025-07-29, Tier 3)</li>
+<li id="src-24">Simon Willison: Dual LLM 패턴. <a href="https://simonwillison.net/2023/Apr/25/dual-llm-pattern">https://simonwillison.net/2023/Apr/25/dual-llm-pattern</a> (2023-04-25, Tier 3)</li>
+<li id="src-25">OWASP: MCP Security Cheat Sheet. <a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet">https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet</a> (Tier 2)</li>
+<li id="src-26">Microsoft: 2026년 MCP 보안 현황. <a href="https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327">https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327</a> (2026-06-26, Tier 3)</li>
+<li id="src-27">MCPTox 벤치마크. <a href="https://arxiv.org/html/2508.14925">https://arxiv.org/html/2508.14925</a> (2026-09-29, Tier 2)</li>
+<li id="src-28">Jailbreak Technique Catalog 2026 Q2. <a href="https://jailbreaks.fyi/posts/jailbreak-technique-catalog-2026-q2">https://jailbreaks.fyi/posts/jailbreak-technique-catalog-2026-q2</a> (2026-05-07, Tier 3)</li>
+<li id="src-29">ACL Findings 2026: 현대 LLM 탈옥 조사. <a href="https://aclanthology.org/2026.findings-acl.929.pdf">https://aclanthology.org/2026.findings-acl.929.pdf</a> (2026-06-09, Tier 1)</li>
+</ol>
+
+</main>
+</body>
+</html>

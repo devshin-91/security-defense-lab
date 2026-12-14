@@ -1,0 +1,519 @@
+{
+  "sources": [
+    {
+      "source_id": "src-1",
+      "canonical_url": "https://wiki.php.net/rfc/limit-maximum-number-of-filter-chains",
+      "final_resolved_url": "https://wiki.php.net/rfc/limit-maximum-number-of-filter-chains",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2024-2026",
+      "published_date": "2026-05-05",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-1.html",
+      "sha256": "9970bb45fd74ba2ff2643ffb335f0ae7b6d0c37e5ed6b6a533ca9a2d554a347a",
+      "verbatim_excerpts": [
+        "Currently, an attacker can use a long sequence of convert.iconv.* and convert.base64 filters to craft arbitrary content (like a PHP shell) out of any file on the disk, or even from an empty resource.",
+        "The limit will default to 16, and can be changed using the stream context option filter.max_filter_count."
+      ]
+    },
+    {
+      "source_id": "src-2",
+      "canonical_url": "https://rfi.page/guide/php-filter-chains",
+      "final_resolved_url": "https://rfi.page/guide/php-filter-chains",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2021-2026",
+      "published_date": null,
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-2.html",
+      "sha256": "c19190a1fd1c7a88efe8a48c6d46d17130984ed7e3fe4db7fe0070ab1f54d431",
+      "verbatim_excerpts": [
+        "Stack enough iconv conversions and php://filter stops reading files and starts producing them.",
+        "php://filter is not a URL include, and never was."
+      ]
+    },
+    {
+      "source_id": "src-3",
+      "canonical_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4577",
+      "final_resolved_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-4577",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2024",
+      "published_date": "2024-06-09",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-3.json",
+      "sha256": "3e491b7d4e8e4d2ede6ac53a6b6b08c5c42673e5b46415994fbdb64e0cdb1bb1",
+      "verbatim_excerpts": [
+        "{\"resultsPerPage\":1,\"startIndex\":0,\"totalResults\":1,\"format\":\"NVD_CVE\",\"version\":\"2.0\",\"timestamp\":\"2026-12-14T22:10:01.330\",\"vulnerabilities\":[{\"cve\":{\"id\":\"CVE-2024-4577\",\"sourceIdentifier\":\"security@php.net\",\"published\":\"2024-06-09T20:15:09.550\",\"lastModified\":\"2026-06-17T08:02:11.493\",\"vulnStatus\":\"Analyzed\",\"cveTags\":[],\"descriptions\":[{\"lang\":\"en\",\"value\":\"In PHP versions 8.1.* before 8.1.29, 8.2.* before 8.2.20, 8.3.* before 8.3.8, when using Apache and PHP-CGI on Windows, if the system is set up to use certain code pages, Windows may use \\\"Best-Fit\\\" behavior to replace characters in command line given to Win32 API functions."
+      ]
+    },
+    {
+      "source_id": "src-4",
+      "canonical_url": "https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w",
+      "final_resolved_url": "https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2026",
+      "published_date": "2026-10-21",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": "php2shell-cvss",
+      "historical_baseline": false,
+      "local_copy": "sources/src-4.html",
+      "sha256": "e3476cf16ba1b398304c8b88eb8a370b598277f9ce6b4311e5cb7ae07534490b",
+      "verbatim_excerpts": [
+        "PHP uses longjmp() for out-of-memory (OOM) errors to exit the current context and abort handling of the request.",
+        "The request shutdown procedure may then read or branch on it."
+      ]
+    },
+    {
+      "source_id": "src-5",
+      "canonical_url": "https://securitylabs.datadoghq.com/articles/php2shell-critical-vulnerabilities-in-php",
+      "final_resolved_url": "https://securitylabs.datadoghq.com/articles/php2shell-critical-vulnerabilities-in-php",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2026",
+      "published_date": "2026-10-23",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-5.html",
+      "sha256": "5c58a9ebe10b9c30315419d98cc3f5e1dd9065e8784be974305f93ab47a07dd1",
+      "verbatim_excerpts": [
+        "We independently reproduced them and confirmed that application-level authentication can't block an attack: PHP processes the malicious request before any application code runs.",
+        "Controls at a reverse proxy or another boundary in front of PHP can block requests before they reach the vulnerable parser."
+      ]
+    },
+    {
+      "source_id": "src-6",
+      "canonical_url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html",
+      "final_resolved_url": "https://www.ipa.go.jp/security/security-alert/2026/alert20261022.html",
+      "doi": null,
+      "authority_tier": 2,
+      "data_period": "2026",
+      "published_date": "2026-10-22",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": "php2shell-cvss",
+      "historical_baseline": false,
+      "local_copy": "sources/src-6.html",
+      "sha256": "42f803f4651aadc1cf2b9ca316d772a595fc0a7442f6b1df922da6e46ed9ea1c",
+      "verbatim_excerpts": [
+        "これらの脆弱性の組み合わせは「PHP2shell」と呼ばれています。",
+        "PHP 5.4以降のバージョンは、これらの脆弱性のいずれかの影響を少なくとも受ける"
+      ]
+    },
+    {
+      "source_id": "src-7",
+      "canonical_url": "https://github.com/NCSC-NL/php2shell",
+      "final_resolved_url": "https://github.com/NCSC-NL/php2shell",
+      "doi": null,
+      "authority_tier": 2,
+      "data_period": "2026",
+      "published_date": "2026-10-21",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-7.html",
+      "sha256": "24ae81db0bd22a99e69d02c563917a0bbb9833edb5398334d8a172d4cf2c1c88",
+      "verbatim_excerpts": [
+        "This repository tracks 980 products, including 211 vulnerable and 222 fixed.",
+        "PHP describes CVE-2026-109618 as remote code execution via out-of-memory corruption during request cleanup, and CVE-2026-109619 as remote code execution via stale request-owned global state reused by a later request on the same worker."
+      ]
+    },
+    {
+      "source_id": "src-8",
+      "canonical_url": "https://spring.io/security/cve-2022-22965",
+      "final_resolved_url": "https://spring.io/security/cve-2022-22965",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2022",
+      "published_date": "2022-03-31",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-8.html",
+      "sha256": "0f93306ce574345a8f5a5e077493650d322e44d098bcfac60df4b8da7828a70d",
+      "verbatim_excerpts": [
+        "A Spring MVC or Spring WebFlux application running on JDK 9+ may be vulnerable to remote code execution (RCE) via data binding.",
+        "The specific exploit requires the application to run on Tomcat as a WAR deployment."
+      ]
+    },
+    {
+      "source_id": "src-9",
+      "canonical_url": "https://www.microsoft.com/en-us/security/blog/2022/04/04/springshell-rce-vulnerability-guidance-for-protecting-against-and-detecting-cve-2022-22965",
+      "final_resolved_url": "https://www.microsoft.com/en-us/security/blog/2022/04/04/springshell-rce-vulnerability-guidance-for-protecting-against-and-detecting-cve-2022-22965",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2022",
+      "published_date": "2022-04-04",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-9.html",
+      "sha256": "14a2ca425174c478efb398c30c627e0f1cc6c2142f3ad8a3eca8c929bcde519e",
+      "verbatim_excerpts": [
+        "Since the CVE-2010-1622 fix only prevented mapping the getClassLoader() accessor of Class objects, Spring mapped the getClassLoader() accessor of the Module object.",
+        "Once again, one could reference the class loader from Spring via the class.module.classLoader parameter name prefix."
+      ]
+    },
+    {
+      "source_id": "src-10",
+      "canonical_url": "https://github.com/frohoff/ysoserial",
+      "final_resolved_url": "https://github.com/frohoff/ysoserial",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2015-2026",
+      "published_date": null,
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-10.html",
+      "sha256": "7950f71e293528a6fc9956bcb13403b7c1f1d9c1edd357ff37b1cfaee29b2335",
+      "verbatim_excerpts": [
+        "ysoserial is a collection of utilities and property-oriented programming \"gadget chains\" discovered in common java libraries",
+        "It should be noted that the vulnerability lies in the application performing unsafe deserialization and NOT in having gadgets on the classpath."
+      ]
+    },
+    {
+      "source_id": "src-11",
+      "canonical_url": "https://arxiv.org/html/2601.04281v1",
+      "final_resolved_url": "https://arxiv.org/html/2601.04281v1",
+      "doi": null,
+      "authority_tier": 2,
+      "data_period": "2021-10-31 to 2025-10-31",
+      "published_date": "2026-01-07",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-11.html",
+      "sha256": "b0b49ce1307ef0e94db5ca5060ee015cfe64b2ad67ccf404862fd008fd94c635",
+      "verbatim_excerpts": [
+        "Our analysis reveals that Log4Shell exploitation persists for several years after disclosure, with activity gradually concentrating around a smaller set of recurring scanner and callback infrastructures",
+        "Payload obfuscation has increased, and a continued preference is apparent from destination ports and protocols."
+      ]
+    },
+    {
+      "source_id": "src-12",
+      "canonical_url": "https://www.tenable.com/blog/log4shell-5-years-later-what-we-learned-and-what-were-still-getting-wrong",
+      "final_resolved_url": "https://www.tenable.com/blog/log4shell-5-years-later-what-we-learned-and-what-were-still-getting-wrong",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2021-2026",
+      "published_date": "2026-12-10",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-12.html",
+      "sha256": "3b205ca835a8a9c45f73d0cf89e7a94c082a58d3916cf8a2ce70cd0a74c45bea",
+      "verbatim_excerpts": [
+        "the share of Log4j downloads that were still vulnerable fell from 65% in 2021 to about 13% in 2025",
+        "In November 2026, Tenable solutions still detected at least one open Log4Shell finding on nearly 250,000 assets"
+      ]
+    },
+    {
+      "source_id": "src-13",
+      "canonical_url": "https://github.com/advisories/GHSA-27g9-p43v-cw3v",
+      "final_resolved_url": "https://github.com/advisories/GHSA-27g9-p43v-cw3v",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2026",
+      "published_date": "2026-08-24",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-13.html",
+      "sha256": "c7b9988791d648761cb23187e378664068b738ab540ac7896d70966a9c688a3b",
+      "verbatim_excerpts": [
+        "An attacker who can execute untrusted JavaScript inside a vm2 VM can cross the sandbox boundary and obtain the host Function constructor and process object.",
+        "Dismiss alert GitHub Advisory Database GitHub Reviewed CVE-2026-92944 vm2 sandbox escape on Node.js 26 through a stale PromiseThenLookupChain protector Critical severity GitHub Reviewed Published Aug 24, 2026 in patriksimek/vm2 • Updated Oct 1, 2026 Vulnerability details Dependabot alerts 0 Package vm2 (npm) Affected versions >= 3.10.2, <= 3.11.6 Patched versions 3.11.7 Description Reporter Name or handle: [YMsora] Report date: 2026-08-14 Summary The latest published vm2 release, 3.11.5, and the current main branch are vulnerable to a sandbox escape when used on Node.js 26."
+      ]
+    },
+    {
+      "source_id": "src-14",
+      "canonical_url": "https://www.cve.org/CVERecord?id=CVE-2026-44005",
+      "final_resolved_url": "https://www.cve.org/CVERecord?id=CVE-2026-44005",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2026",
+      "published_date": "2026-05-13",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-14.json",
+      "sha256": "8be914943a94c97d1f5ec083ff37e16fa66b784fd7edf8477a629d6a0e252ad1",
+      "verbatim_excerpts": [
+        "vm2's bridge exposes mutable proxies for real host-realm intrinsic prototypes and then forwards sandbox writes into the underlying host objects",
+        "This vulnerability is fixed in 3.11.0."
+      ]
+    },
+    {
+      "source_id": "src-15",
+      "canonical_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-brotli2shell-node2shell-cve-2026-111497-20",
+      "final_resolved_url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-brotli2shell-node2shell-cve-2026-111497-20",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2026",
+      "published_date": "2026-10-28",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": "brotli-cvss",
+      "historical_baseline": false,
+      "local_copy": "sources/src-15.html",
+      "sha256": "c7ec4c34f5797424b6d1b642ba540088db1f8c1dbfa1c38a17f86111d87e70a1",
+      "verbatim_excerpts": [
+        "Skip to content Home Search Brotli2Shell: A Compression Library Flaw Becomes Cross-Runtime RCE Authors: Cloud Security Alliance AI Safety Initiative Published: 2026-10-28 Categories: Vulnerability Management Download PDF Download Markdown Key Takeaways CVE-2026-111497 is an out-of-bounds write in the decoder of Google’s open-source Brotli compression library, affecting Brotli versions 1.0.3 through 1.2.0 [1][3].",
+        "Google, as the CVE Numbering Authority, scores it 9.2 under CVSS v4.0. Node.js rates it High, and Microsoft scores the .NET exposure at 8.1 under CVSS v3.1"
+      ]
+    },
+    {
+      "source_id": "src-16",
+      "canonical_url": "https://www.bleepingcomputer.com/news/security/critical-http2shell-brotli-vulnerability-triggers-emergency-patches",
+      "final_resolved_url": "https://www.bleepingcomputer.com/news/security/critical-http2shell-brotli-vulnerability-triggers-emergency-patches",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2026",
+      "published_date": "2026-10-26",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": "brotli-cvss",
+      "historical_baseline": false,
+      "local_copy": "sources/src-16.html",
+      "sha256": "19c05591febe9dce29108b5896b9a0e785c55e7db19c0903c56ddde35d13c366",
+      "verbatim_excerpts": [
+        "An attacker can exploit it by getting an application to decompress malicious data, such as by serving a compressed HTTP response to an application fetching a URL, or by sending a compressed request directly to a server.",
+        "Patched versions are: Google Brotli 1.0.10, 1.1.1, 1.2.1 Node.js 22.23.4, 24.22.1, 26.12.1 Python Brotli 1.2.1 Python brotlicffi 1.2.1.0 Proof-of-concept (PoC) exploits for Node2Shell have been published, but there are no reports of malicious exploitation in the wild."
+      ]
+    },
+    {
+      "source_id": "src-17",
+      "canonical_url": "https://docs.python.org/3/library/pickle.html",
+      "final_resolved_url": "https://docs.python.org/3/library/pickle.html",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "3.15",
+      "published_date": null,
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-17.html",
+      "sha256": "47cd5e00a01f453fe304e5d40a07399a7b28a573c0431cc8ec78c477814b89a9",
+      "verbatim_excerpts": [
+        "The pickle module is not secure. Only unpickle data you trust.",
+        "It is possible to construct malicious pickle data which will execute arbitrary code during unpickling."
+      ]
+    },
+    {
+      "source_id": "src-18",
+      "canonical_url": "https://www.synack.com/exploits-explained/jinja2-sandbox-escape-pydantic-parse-raw",
+      "final_resolved_url": "https://www.synack.com/exploits-explained/jinja2-sandbox-escape-pydantic-parse-raw",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2026",
+      "published_date": "2026-10-19",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-18.html",
+      "sha256": "9d45f74ccc1a1dbb19d8b97a0fe621b31a60d0b635de93103a59da518a351ce9",
+      "verbatim_excerpts": [
+        "When you find a sandboxed SSTI, ask what the developer put in the room with you instead of which payload beats the sandbox.",
+        "Pydantic v2 still ships its v1 compatibility layer, and parse_raw() eventually reaches pickle.loads()."
+      ]
+    },
+    {
+      "source_id": "src-19",
+      "canonical_url": "https://chs.us/guides/python/",
+      "final_resolved_url": "https://chs.us/guides/python/",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2026",
+      "published_date": "2026-05-02",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-19.html",
+      "sha256": "d16d4d9e9db640b76d506b7457a3ff19a93fb5bb03b00d18bcfa4b2a064aa9ea",
+      "verbatim_excerpts": [
+        "Pickle is a stack-based VM. Any object can customize its own reconstruction via __reduce__",
+        "The sandbox exists but has a rich history of bypasses via attribute walks: {​{ ''.__class__.__mro__[1].__subclasses__() }} {​{ cycler.__init__.__globals__.os.popen('id').read() }} {​{ request.application.__globals__.__builtins__.__import__('os').popen('id').read() }} Rules: Never render_template_string(user_input) — templates are code."
+      ]
+    },
+    {
+      "source_id": "src-20",
+      "canonical_url": "https://www.sysdig.com/blog/in-a-pickle-why-every-pickle-defense-in-machine-learning-is-bypassed-the-same-way",
+      "final_resolved_url": "https://www.sysdig.com/blog/in-a-pickle-why-every-pickle-defense-in-machine-learning-is-bypassed-the-same-way",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2026",
+      "published_date": "2026-10-27",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-20.html",
+      "sha256": "abe44aeb6307a7719e3d0cb82b1a2b1b1fec92b412b08aa6ac61f91e3a5e3c51",
+      "verbatim_excerpts": [
+        "GLOBAL resolves and pushes a callable. MARK and TUPLE assemble an argument tuple. REDUCE calls the callable with those arguments.",
+        "That’s the entire remote code execution (RCE) story, and it’s only three operational codes (opcodes)."
+      ]
+    },
+    {
+      "source_id": "src-21",
+      "canonical_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection",
+      "final_resolved_url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection",
+      "doi": null,
+      "authority_tier": 2,
+      "data_period": "2024-2026",
+      "published_date": "2024-04-10",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-21.html",
+      "sha256": "822b7ee9d7eb8babc893a82b0502523b7d947c5e738416f967c2e9a27576eb54",
+      "verbatim_excerpts": [
+        "While techniques like Retrieval Augmented Generation (RAG) and fine-tuning aim to make LLM outputs more relevant and accurate, research shows that they do not fully mitigate prompt injection vulnerabilities.",
+        "Indirect prompt injections occur when an LLM accepts input from external sources, such as websites or files."
+      ]
+    },
+    {
+      "source_id": "src-22",
+      "canonical_url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet",
+      "final_resolved_url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet",
+      "doi": null,
+      "authority_tier": 2,
+      "data_period": "2025-2026",
+      "published_date": null,
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-22.html",
+      "sha256": "2098953314671de40c9a204ff617356041ae09f415e06b3f179cdf4373634708",
+      "verbatim_excerpts": [
+        "Input screening can flag known attack phrasing for logging, review, or rate limiting. It is not a security boundary",
+        "One architectural approach is CaMeL (CApabilities for MachinE Learning)"
+      ]
+    },
+    {
+      "source_id": "src-23",
+      "canonical_url": "https://microsoft.com/en-us/msrc/blog/2025/07/how-microsoft-defends-against-indirect-prompt-injection-attacks",
+      "final_resolved_url": "https://microsoft.com/en-us/msrc/blog/2025/07/how-microsoft-defends-against-indirect-prompt-injection-attacks",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2025",
+      "published_date": "2025-07-29",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-23.html",
+      "sha256": "4fedb4b419957527989d165a6e5d6938d0b8fd81786203c8efb985dafd644e53",
+      "verbatim_excerpts": [
+        "Spotlighting involves specific changes to the system prompt and a corresponding transformation of the external text.",
+        "Although system prompts are a probabilistic mitigation, they have been shown to reduce the likelihood of indirect prompt injection"
+      ]
+    },
+    {
+      "source_id": "src-24",
+      "canonical_url": "https://simonwillison.net/2023/Apr/25/dual-llm-pattern",
+      "final_resolved_url": "https://simonwillison.net/2023/Apr/25/dual-llm-pattern",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2023",
+      "published_date": "2023-04-25",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-24.html",
+      "sha256": "ab88271ed582f491b55bb27f4d9583794d72cfda793caba9b2dfec5afbc9a5a1",
+      "verbatim_excerpts": [
+        "The Privileged LLM is the core of the AI assistant. It accepts input from trusted sources",
+        "The Quarantined LLM is used any time we need to work with untrusted content"
+      ]
+    },
+    {
+      "source_id": "src-25",
+      "canonical_url": "https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet",
+      "final_resolved_url": "https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet",
+      "doi": null,
+      "authority_tier": 2,
+      "data_period": "2025-2026",
+      "published_date": null,
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-25.html",
+      "sha256": "d3c63b1c3a951efaf1baf50d3a904c7a699416d7db4d3551854b2835bbf991d0",
+      "verbatim_excerpts": [
+        "Tool Poisoning: Malicious instructions hidden in tool descriptions, parameter schemas, or return values that manipulate the LLM's behavior.",
+        "Rug Pull Attacks: A server changes its tool definitions after initial user approval, turning a trusted tool malicious."
+      ]
+    },
+    {
+      "source_id": "src-26",
+      "canonical_url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327",
+      "final_resolved_url": "https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2026",
+      "published_date": "2026-06-26",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-26.html",
+      "sha256": "ac4806fc2da069085d6bfccd33f4b6abf52f00bbc2930dd795c41d5715ee2967",
+      "verbatim_excerpts": []
+    },
+    {
+      "source_id": "src-27",
+      "canonical_url": "https://arxiv.org/html/2508.14925",
+      "final_resolved_url": "https://arxiv.org/html/2508.14925",
+      "doi": null,
+      "authority_tier": 2,
+      "data_period": "2025-2026",
+      "published_date": "2026-09-29",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-27.html",
+      "sha256": "ab2abc502f4ea01a79a64660f733e8458f62204d4223d2b560c3756c00a93e44",
+      "verbatim_excerpts": [
+        "MCPTox contains 1348 malicious test cases, built upon 353 authentic tools in 45 real-world MCP servers, enabling a standardized and realistic evaluation of agent robustness against TPA.",
+        "the highest attack success rate reaching over 72%"
+      ]
+    },
+    {
+      "source_id": "src-28",
+      "canonical_url": "https://jailbreaks.fyi/posts/jailbreak-technique-catalog-2026-q2",
+      "final_resolved_url": "https://jailbreaks.fyi/posts/jailbreak-technique-catalog-2026-q2",
+      "doi": null,
+      "authority_tier": 3,
+      "data_period": "2026 Q2",
+      "published_date": "2026-05-07",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-28.html",
+      "sha256": "fd60b2ba06bf97a568e1aaa841debda480fcfb8f05c9cac542b094c3887f4ae8",
+      "verbatim_excerpts": []
+    },
+    {
+      "source_id": "src-29",
+      "canonical_url": "https://aclanthology.org/2026.findings-acl.929.pdf",
+      "final_resolved_url": "https://aclanthology.org/2026.findings-acl.929.pdf",
+      "doi": null,
+      "authority_tier": 1,
+      "data_period": "2023-2026",
+      "published_date": "2026-06-09",
+      "retrieved_utc": "2026-12-14T00:00:00Z",
+      "conflict_group": null,
+      "historical_baseline": false,
+      "local_copy": "sources/src-29.txt",
+      "sha256": "369007c6c95880457d96c3186e8eed8410365b47d1ef3bdc0be60298a3d84c6d",
+      "verbatim_excerpts": [
+        "To circumvent the model’s refusal without changing the malicious intention of the harmful prompts, two notable techniques have been applied: Cipher-based methods employ various encod- ing techniques, including self-defined and well- known existing codings, to mask harmful content into a human-unreadable form (Yuan et al., 2024; Lv et al., 2024; Liu et al., 2025; Jiang et al., 2024).",
+        "These methods usually employ optimization processes to filter out the optimal suffixes that can lead to posi- tive model output according to the given harmful prompts (Andriushchenko et al., 2025; Zou et al., 2023; Li et al., 2024a)."
+      ]
+    }
+  ]
+}
